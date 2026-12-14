@@ -50,7 +50,7 @@ cmake --build build
 ```powershell
 cmake -S . -B build
 cmake --build build --config Release
-.\\build\\Release\\robot_run.exe
+.\build\Release\robot_run.exe
 ```
 
 使用 MSVC 时，先在 Visual Studio Developer PowerShell 中确认编译器可用。MinGW 的可执行文件通常为 `build/robot_run.exe`。程序末尾等待输入，必要时再按一次回车退出。
