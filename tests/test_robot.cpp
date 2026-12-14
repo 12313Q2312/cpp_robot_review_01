@@ -47,7 +47,13 @@ void testBatteryBoundaries()
     battery.charge(-1);
     CHECK(battery.getPower() == 50);
 
+    battery.charge(0);
+    CHECK(battery.getPower() == 50);
+
     battery.discharge(-1);
+    CHECK(battery.getPower() == 50);
+
+    battery.discharge(0);
     CHECK(battery.getPower() == 50);
 
     battery.charge(std::numeric_limits<int>::max());
