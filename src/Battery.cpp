@@ -6,16 +6,24 @@ Battery::Battery() : Batterypower(100)
 
 void Battery::charge(int val)
 {
-    this->Batterypower += val;
-    if(this->Batterypower > 100)
-        this->Batterypower = 100;
+    if (val <= 0)
+        return;
+
+    if (val >= 100 - Batterypower)
+        Batterypower = 100;
+    else
+        Batterypower += val;
 }
 
 void Battery::discharge(int val)
 {
-    this->Batterypower -= val;
-    if(this->Batterypower < 0)
-        this->Batterypower = 0;
+    if (val <= 0)
+        return;
+
+    if (val >= Batterypower)
+        Batterypower = 0;
+    else
+        Batterypower -= val;
 }
 
 int Battery::getPower() const

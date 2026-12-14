@@ -50,12 +50,33 @@ cmake --build build
 ```powershell
 cmake -S . -B build
 cmake --build build --config Release
-.\build\Release\robot_run.exe
+.\\build\\Release\\robot_run.exe
 ```
 
 使用 MSVC 时，先在 Visual Studio Developer PowerShell 中确认编译器可用。MinGW 的可执行文件通常为 `build/robot_run.exe`。程序末尾等待输入，必要时再按一次回车退出。
 
 原有 [run.bat](run.bat) 固定使用 MinGW 并删除旧 build 目录；它是原环境的快捷脚本。首次运行建议使用上面的显式命令，便于观察每一步结果。
+
+## 自动化回归测试
+
+项目通过 CTest 注册 `robot_state_regressions`，默认在 `BUILD_TESTING=ON` 时构建测试目标。运行：
+
+```sh
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
+cmake --build build
+ctest --test-dir build --output-on-failure
+```
+
+回归测试覆盖电池正常充放电、上下界饱和、负数输入、`INT_MAX` / `INT_MIN`，以及零电量时前进、后退和左右转向均不改变机器人状态；同时核对原五步示例的最终坐标、朝向和电量。
+
+可选地使用 GCC 或 Clang 的 UndefinedBehaviorSanitizer 验证整数边界：
+
+```sh
+cmake -S . -B build-ubsan -DCMAKE_BUILD_TYPE=Debug \\
+  -DCMAKE_CXX_FLAGS="-fsanitize=undefined -fno-sanitize-recover=undefined"
+cmake --build build-ubsan
+ctest --test-dir build-ubsan --output-on-failure
+```
 
 ## 代码导航
 
@@ -65,11 +86,12 @@ cmake --build build --config Release
 | [include/Battery.h](include/Battery.h) | 电量接口 |
 | [include/Motor.h](include/Motor.h) | 电机状态接口 |
 | [src/](src/) | 组件实现与运行示例 |
-| [CMakeLists.txt](CMakeLists.txt) | 构建目标 `robot_run` |
-| [验证记录](docs/hygiene-20261103.md) | 干净构建、示例输出、资产清理与恢复 |
+| [tests/test_robot.cpp](tests/test_robot.cpp) | 状态边界与兼容性回归测试 |
+| [CMakeLists.txt](CMakeLists.txt) | 构建目标与 CTest 注册 |
+| [验证记录](docs/cpp-01-validation.md) | 本次修复范围与验证环境 |
 
 ## 验证与后续工作
 
-Linux GCC 和 Windows MinGW 均已从源码完成构建，并运行五步示例核对最终坐标。当前验证以可运行示例为主。
+当前已在 Linux GCC 14.2.0、CMake 3.31.6 环境完成 Debug、Release 和 UBSan 构建及 CTest 回归测试。该记录不代表 Windows/MSVC 或真实硬件验证，也不代表 GitHub Actions CI 已运行。
 
-下一步适合先为转向、位移、电量耗尽和输入边界建立断言测试；若要引入时间步长、控制器或硬件接口，应先确定模型契约和验收标准。
+下一步若要引入时间步长、控制器或硬件接口，应先确定模型契约和验收标准。
