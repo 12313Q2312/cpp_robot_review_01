@@ -7,10 +7,10 @@ Robot::Robot(std::string robotName)
       y(0),
       dir(North),
       speed(0),
-      leftMotor("×óµç»ú"),
-      rightMotor("ÓÒµç»ú")
+      leftMotor("å·¦ç”µæœº"),
+      rightMotor("å³ç”µæœº")
 {
-    // ³õÊ¼×ø±ê¼ÓÈë¹ì¼£
+    // åˆå§‹åæ ‡åŠ å…¥è½¨è¿¹
     track.push_back({x, y});
 }
 
@@ -25,7 +25,7 @@ void Robot::moveForward()
 {
     if (battery.getPower() <= 0)
     {
-        std::cout << "µçÁ¿²»×ã£¬ÎŞ·¨Ç°½ø\n";
+        std::cout << "ç”µé‡ä¸è¶³ï¼Œæ— æ³•å‰è¿›\n";
         return;
     }
     battery.discharge(1);
@@ -43,7 +43,7 @@ void Robot::moveBackward()
 {
     if (battery.getPower() <= 0)
     {
-        std::cout << "µçÁ¿²»×ã£¬ÎŞ·¨ºóÍË\n";
+        std::cout << "ç”µé‡ä¸è¶³ï¼Œæ— æ³•åé€€\n";
         return;
     }
     battery.discharge(1);
@@ -59,6 +59,11 @@ void Robot::moveBackward()
 
 void Robot::turnLeft()
 {
+    if (battery.getPower() <= 0)
+    {
+        std::cout << "ç”µé‡ä¸è¶³ï¼Œæ— æ³•å·¦è½¬\n";
+        return;
+    }
     battery.discharge(1);
     switch (dir)
     {
@@ -71,6 +76,11 @@ void Robot::turnLeft()
 
 void Robot::turnRight()
 {
+    if (battery.getPower() <= 0)
+    {
+        std::cout << "ç”µé‡ä¸è¶³ï¼Œæ— æ³•å³è½¬\n";
+        return;
+    }
     battery.discharge(1);
     switch (dir)
     {
@@ -83,13 +93,13 @@ void Robot::turnRight()
 
 void Robot::printRobotStatus() const
 {
-    std::string dirStr[] = {"±±", "ÄÏ", "¶«", "Î÷"};
-    std::cout << "========»úÆ÷ÈË×´Ì¬========" << std::endl;
-    std::cout << "Ãû³Æ£º" << name << std::endl;
-    std::cout << "×ø±ê£ºX=" << x << " Y=" << y << std::endl;
-    std::cout << "³¯Ïò£º" << dirStr[dir] << std::endl;
-    std::cout << "µ±Ç°ËÙ¶È£º" << speed << std::endl;
-    std::cout << "Ê£ÓàµçÁ¿£º" << battery.getPower() << "%" << std::endl;
+    std::string dirStr[] = {"åŒ—", "å—", "ä¸œ", "è¥¿"};
+    std::cout << "========æœºå™¨äººçŠ¶æ€========" << std::endl;
+    std::cout << "åç§°ï¼š" << name << std::endl;
+    std::cout << "åæ ‡ï¼šX=" << x << " Y=" << y << std::endl;
+    std::cout << "æœå‘ï¼š" << dirStr[dir] << std::endl;
+    std::cout << "å½“å‰é€Ÿåº¦ï¼š" << speed << std::endl;
+    std::cout << "å‰©ä½™ç”µé‡ï¼š" << battery.getPower() << "%" << std::endl;
     leftMotor.printStatus();
     rightMotor.printStatus();
     std::cout << "=========================" << std::endl;
@@ -97,9 +107,9 @@ void Robot::printRobotStatus() const
 
 void Robot::printTrack() const
 {
-    std::cout << "\n»úÆ÷ÈËÔË¶¯¹ì¼££º" << std::endl;
+    std::cout << "\næœºå™¨äººè¿åŠ¨è½¨è¿¹ï¼š" << std::endl;
     for (size_t i = 0; i < track.size(); ++i)
     {
-        std::cout << "µãÎ»" << i << ": X=" << track[i].x << ", Y=" << track[i].y << std::endl;
+        std::cout << "ç‚¹ä½" << i << ": X=" << track[i].x << ", Y=" << track[i].y << std::endl;
     }
 }

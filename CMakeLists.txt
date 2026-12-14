@@ -19,3 +19,17 @@ add_executable(robot_run ${SRC_FILES})
 if(MSVC)
     target_compile_options(robot_run PRIVATE /utf-8)
 endif()
+
+include(CTest)
+if(BUILD_TESTING)
+    add_executable(robot_state_tests
+        tests/test_robot.cpp
+        src/Battery.cpp
+        src/Motor.cpp
+        src/Robot.cpp
+    )
+    if(MSVC)
+        target_compile_options(robot_state_tests PRIVATE /utf-8)
+    endif()
+    add_test(NAME robot_state_regressions COMMAND robot_state_tests)
+endif()
